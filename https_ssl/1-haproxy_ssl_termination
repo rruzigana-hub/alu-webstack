@@ -1,0 +1,6 @@
+frontend https_front
+    bind *:443 ssl crt /etc/haproxy/certs/www.ruziganatech.tech.pem
+    option forwardfor
+    acl nutrition_host hdr(host) -i nutrition.ruziganatech.tech
+    use_backend nutrition_back if nutrition_host
+    default_backend http_back
