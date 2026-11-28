@@ -1,0 +1,7 @@
+frontend http_front
+    bind *:80
+    option h1-case-adjust-bogus-client
+    acl nutrition_host hdr(host) -i nutrition.ruziganatech.tech
+    redirect scheme https code 301 if !nutrition_host
+    use_backend nutrition_back if nutrition_host
+    default_backend http_back
